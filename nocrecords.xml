@@ -1,5 +1,5 @@
-<?xml version="1.0"?>
-<travelinedata reportName="NOC_Complete" generationDate="2026-12-07T12:36:09+00:00">
+<?xml version="1.0" encoding="UTF-8"?>
+<travelinedata reportName="NOC_Complete" generationDate="2026-12-08T17:17:04+00:00">
   <DataOwner>
     <DataOwnerRecord>
       <DOId>1</DOId>
@@ -73606,7 +73606,7 @@
     </NOCTableRecord>
     <NOCTableRecord>
       <NOCCODE>AMAC</NOCCODE>
-      <OperatorPublicName>MacDonald&#xE2;&#x20AC;&#x2122;s Coaches</OperatorPublicName>
+      <OperatorPublicName>MacDonaldâ€™s Coaches</OperatorPublicName>
       <VOSA_PSVLicenseName/>
       <OpId>138166</OpId>
       <PubNmId>95976</PubNmId>
@@ -218242,7 +218242,7 @@
     <NOCLinesRecord>
       <NOCLineNo>12149</NOCLineNo>
       <NOCCODE>AMAC</NOCCODE>
-      <PubNm>MacDonald&#xE2;&#x20AC;&#x2122;s Coaches</PubNm>
+      <PubNm>MacDonaldâ€™s Coaches</PubNm>
       <RefNm>A MacDonald</RefNm>
       <Licence>PM0002313</Licence>
       <Mode>Bus</Mode>
@@ -239591,7 +239591,7 @@
     <NOCLinesRecord>
       <NOCLineNo>12796</NOCLineNo>
       <NOCCODE>AMAC</NOCCODE>
-      <PubNm>MacDonald&#xE2;&#x20AC;&#x2122;s Coaches</PubNm>
+      <PubNm>MacDonaldâ€™s Coaches</PubNm>
       <RefNm>A MacDonald</RefNm>
       <Licence>PM0002313</Licence>
       <Mode>Bus</Mode>
@@ -316321,7 +316321,7 @@
       <FareEnq/>
       <LostPropEnq/>
       <DisruptEnq/>
-      <ComplEnq>&#x201C;Casabella&#x201D;, Vicarge Lane, Little Budworth, Cheshire CW6 9BP</ComplEnq>
+      <ComplEnq>“Casabella”, Vicarge Lane, Little Budworth, Cheshire CW6 9BP</ComplEnq>
       <Twitter/>
       <Facebook/>
       <LinkedIn/>
@@ -320218,7 +320218,7 @@
       <OperatorPublicName>Community Transport for Lewes Area</OperatorPublicName>
       <PubNmQual/>
       <TTRteEnq>ctla@btconnect.com</TTRteEnq>
-      <FareEnq>01273&#xA0; 517332</FareEnq>
+      <FareEnq>01273  517332</FareEnq>
       <LostPropEnq/>
       <DisruptEnq/>
       <ComplEnq>Hillcrest Community Centre, Hillcrest Road, Newhaven BN9 9EA</ComplEnq>
@@ -335301,7 +335301,7 @@
       <FareEnq>01955611353</FareEnq>
       <LostPropEnq/>
       <DisruptEnq/>
-      <ComplEnq>Ferry Office, John O&#x2019; Groats, Caithness KW1 4YR</ComplEnq>
+      <ComplEnq>Ferry Office, John O’ Groats, Caithness KW1 4YR</ComplEnq>
       <Twitter/>
       <Facebook/>
       <LinkedIn/>
@@ -361401,7 +361401,7 @@
       <FareEnq>01553776971</FareEnq>
       <LostPropEnq/>
       <DisruptEnq/>
-      <ComplEnq>West Norfolk Community Transport, Unit 7 &amp; 8, Merchants Close, King&#xE2;&#x20AC;&#x2122;s Lynn, Norfolk PE30 4JX</ComplEnq>
+      <ComplEnq>West Norfolk Community Transport, Unit 7 &amp; 8, Merchants Close, Kingâ€™s Lynn, Norfolk PE30 4JX</ComplEnq>
       <Twitter>@little_big_bus</Twitter>
       <Facebook/>
       <LinkedIn/>
@@ -363881,7 +363881,7 @@
       <FareEnq>07792 290042</FareEnq>
       <LostPropEnq/>
       <DisruptEnq/>
-      <ComplEnq>39 Hillcrest Avenue, Chandler&#x2019;s Ford, Eastleigh SO53 2JR</ComplEnq>
+      <ComplEnq>39 Hillcrest Avenue, Chandler’s Ford, Eastleigh SO53 2JR</ComplEnq>
       <Twitter/>
       <Facebook/>
       <LinkedIn/>
@@ -364235,7 +364235,7 @@
     </PublicNameRecord>
     <PublicNameRecord>
       <PubNmId>95976</PubNmId>
-      <OperatorPublicName>MacDonald&#xE2;&#x20AC;&#x2122;s Coaches</OperatorPublicName>
+      <OperatorPublicName>MacDonaldâ€™s Coaches</OperatorPublicName>
       <PubNmQual/>
       <TTRteEnq/>
       <FareEnq>01851 830327</FareEnq>
@@ -372545,7 +372545,7 @@ bandhtravelhudderfield@gmail.com</FareEnq>
       <FareEnq>01553776971</FareEnq>
       <LostPropEnq/>
       <DisruptEnq/>
-      <ComplEnq>WNCT Ltd T/A Go To Town, Unit 7 &amp; 8 Merchants Close, Oldmedow Road, King&#xE2;&#x20AC;&#x2122;s Lynn, Norfolk PE30 4JX</ComplEnq>
+      <ComplEnq>WNCT Ltd T/A Go To Town, Unit 7 &amp; 8 Merchants Close, Oldmedow Road, Kingâ€™s Lynn, Norfolk PE30 4JX</ComplEnq>
       <Twitter/>
       <Facebook/>
       <LinkedIn/>
