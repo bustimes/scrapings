@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<travelinedata reportName="NOC_Complete" generationDate="2026-12-08T18:32:02+00:00">
+<travelinedata reportName="NOC_Complete" generationDate="2026-12-11T00:51:56+00:00">
   <DataOwner>
     <DataOwnerRecord>
       <DOId>1</DOId>
@@ -63597,7 +63597,7 @@
     </ManagementDivisionsRecord>
     <ManagementDivisionsRecord>
       <ManDivId>132319</ManDivId>
-      <ManDivNm>Mark Anthony Coates</ManDivNm>
+      <ManDivNm>Wrexham &amp; Prestige Taxis Limited</ManDivNm>
       <GpId>2384</GpId>
       <TTRteEnq/>
       <FareEnq/>
@@ -113256,7 +113256,7 @@
     </NOCTableRecord>
     <NOCTableRecord>
       <NOCCODE>WTAX</NOCCODE>
-      <OperatorPublicName>Wrexham Taxis</OperatorPublicName>
+      <OperatorPublicName>Wrexham &amp; Prestige Taxis</OperatorPublicName>
       <VOSA_PSVLicenseName/>
       <OpId>138197</OpId>
       <PubNmId>96011</PubNmId>
@@ -220388,9 +220388,9 @@
     <NOCLinesRecord>
       <NOCLineNo>12211</NOCLineNo>
       <NOCCODE>WTAX</NOCCODE>
-      <PubNm>Wrexham Taxis</PubNm>
-      <RefNm>Wrexham Taxis</RefNm>
-      <Licence> PG0007258</Licence>
+      <PubNm>Wrexham &amp; Prestige Taxis</PubNm>
+      <RefNm>Wrexham &amp; Prestige Taxis</RefNm>
+      <Licence>PG2058165</Licence>
       <Mode>Bus</Mode>
       <TLRegOwn>WA</TLRegOwn>
       <EBSRAgent/>
@@ -300193,7 +300193,7 @@
     </OperatorsRecord>
     <OperatorsRecord>
       <OpId>138197</OpId>
-      <OpNm>Mark Anthony Coates</OpNm>
+      <OpNm>Wrexham &amp; Prestige Taxis Limited</OpNm>
       <ManDivId>132319</ManDivId>
       <TTRteEnq/>
       <FareEnq/>
@@ -364895,14 +364895,14 @@
     </PublicNameRecord>
     <PublicNameRecord>
       <PubNmId>96011</PubNmId>
-      <OperatorPublicName>Wrexham Taxis</OperatorPublicName>
+      <OperatorPublicName>Wrexham &amp; Prestige Taxis</OperatorPublicName>
       <PubNmQual/>
-      <TTRteEnq/>
-      <FareEnq>01978 290034</FareEnq>
+      <TTRteEnq>info@wptaxis.co.uk</TTRteEnq>
+      <FareEnq>01978290034</FareEnq>
       <LostPropEnq/>
       <DisruptEnq/>
-      <ComplEnq>The Coppins, Old Mold Road, Gwersyllt, Wrexham LL11 4SB</ComplEnq>
-      <Twitter>@wrexhamtaxis</Twitter>
+      <ComplEnq>Mitre Buildings, Brewery Place, Brook Street, Wrexham LL13 7LU</ComplEnq>
+      <Twitter/>
       <Facebook/>
       <LinkedIn/>
       <YouTube/>
@@ -364911,7 +364911,7 @@
       <ChangeComment/>
       <CeasedDate/>
       <DataOwner/>
-      <Website/>
+      <Website>#https://www.wrexhamtaxis.co.uk/#</Website>
     </PublicNameRecord>
     <PublicNameRecord>
       <PubNmId>96012</PubNmId>
