@@ -1,4 +1,4 @@
-/*v12.7.13 - 25-11-26 - 10:39 GMT+0*/function AFM_getParameterByName(t, e) {
+/*v12.8.0b - 23-12-26 - 17:02 GMT+0*/function AFM_getParameterByName(t, e) {
   e ||= window.location.href;
   t = t.replace(/[\[\]]/g, "\\$&");
   var i = new RegExp("[?&]" + t + "(=([^&#]*)|&|#|$)").exec(e);
@@ -107,29 +107,20 @@ function AFMpageManager() {
     e = Math.floor(e);
     return Math.floor(Math.random() * (e - t + 1) + t);
   };
-  this.waitForElement = function (t) {
-    return new Promise(function (e, i) {
-      var s = document.querySelector(t);
-      if (s) {
-        e(s);
-      } else {
-        var n = new MutationObserver(function (i) {
-          i.forEach(function (i) {
-            for (var s = Array.from(i.addedNodes), a = 0; a < s.length; a++) {
-              if (s[a].matches && s[a].matches(t)) {
-                n.disconnect();
-                e(s[a]);
-                return;
-              }
-            }
-          });
-        });
-        n.observe(document.documentElement, {
-          childList: true,
-          subtree: true
-        });
-      }
+  var e = document.readyState === "loading" ? new Promise(function (t) {
+    document.addEventListener("DOMContentLoaded", t, {
+      once: true
     });
+  }) : Promise.resolve();
+  this.waitForElement = function (t) {
+    var i = document.querySelector(t);
+    if (i) {
+      return Promise.resolve(i);
+    } else {
+      return e.then(function () {
+        return document.querySelector(t);
+      });
+    }
   };
   this.generateAdOfSizeAndStyle = function (t, e, i, s) {
     const n = top.document.createElement("div");
@@ -201,8 +192,7 @@ function AFMpageManager() {
     });
     t.shift();
     t.unshift(t[0] - 1);
-    i = 0;
-    for (; i < t.length; i++) {
+    for (let i = 0; i < t.length; i++) {
       if (i === 0) {
         e.push(window.matchMedia("(max-width: " + t[i] + "px)"));
       } else if (i === t.length - 1) {
@@ -212,20 +202,20 @@ function AFMpageManager() {
       }
       t[i];
     }
-    var s = 0;
-    function n() {
-      clearTimeout(s);
-      s = 0;
+    var i = 0;
+    function s() {
+      clearTimeout(i);
+      i = 0;
       refreshAds("windowResize");
     }
     e.forEach(function (t) {
       t.addListener(function (t) {
         if (t.matches) {
-          if (s) {
-            clearTimeout(s);
+          if (i) {
+            clearTimeout(i);
           }
-          s = 0;
-          s = setTimeout(n, 1500);
+          i = 0;
+          i = setTimeout(s, 1500);
         }
       });
     });
@@ -238,16 +228,21 @@ function AFMpageManager() {
   this.isMobileStat = this.isMobile();
   this.relocateAd = function (e, i, s, n, a) {
     this.waitForElement("#" + e).then(function (r) {
-      adUnits[e].divRef = r;
-      if (typeof s == "string") {
-        s = t(s);
-      }
-      AFM_page[i](adUnits[e].divRef, s);
-      if (a) {
-        adUnits[e].divRef.outerHTML = a;
-      }
-      if (n) {
-        adUnits[e].divRef.setAttribute("style", n);
+      if (r) {
+        if (typeof s == "string") {
+          s = t(s);
+        }
+        if (s) {
+          adUnits[e].divRef = r;
+          AFM_page[i](r, s);
+          if (a) {
+            r.outerHTML = a;
+            adUnits[e].divRef = document.getElementById(e);
+          }
+          if (n && adUnits[e].divRef) {
+            adUnits[e].divRef.setAttribute("style", n);
+          }
+        }
       }
     });
   };
@@ -422,15 +417,14 @@ function getContentTitleForPrebid(t = " - eFestivals") {
   var originalBidCSS = "font-weight: bold;";
   var makeNet85 = 0.85;
   var makeNet86 = 0.86;
-  var usdRate = 0.7627;
-  var euroRate = 0.836;
+  var usdRate = 0.7816;
+  var euroRate = 0.8357;
   var adAutorefreshEnabled = 1;
   var adAutorefreshCounter = 1;
   var fruitlessRefreshAttempt = 0;
   var fruitlessRefreshLimit = 60;
   var globalAdRefreshLimit = 100;
   var AMfooterOn = true;
-  window.innerWidth;
   var lazyLoadOffset = 700;
   function AuctionObject(t, e, i, s, n) {
     this.type = t;
@@ -512,7 +506,19 @@ function getContentTitleForPrebid(t = " - eFestivals") {
     return !!this.divRef;
   };
   AdUnit.prototype.adHidden = function () {
-    return !this.divRef || this.name !== "AFM_stickyFooter_ad" && (window.getComputedStyle(this.divRef).display === "none" || window.getComputedStyle(this.divRef).visibility === "hidden");
+    if (!this.divRef) {
+      return true;
+    }
+    if (this.name === "AFM_stickyFooter_ad") {
+      return false;
+    }
+    if (typeof this.divRef.checkVisibility == "function") {
+      return !this.divRef.checkVisibility({
+        visibilityProperty: true
+      });
+    }
+    const t = window.getComputedStyle(this.divRef);
+    return t.display === "none" || t.visibility === "hidden";
   };
   AdUnit.prototype.setGptSlot = function (t) {
     return this.gptSlot = t;
@@ -546,7 +552,7 @@ function getContentTitleForPrebid(t = " - eFestivals") {
     var t = window.innerWidth;
     var e = [];
     if (this.slotSizeMap.length > 0) {
-      for (i = 0; i < this.slotSizeMap.length; i++) {
+      for (let i = 0; i < this.slotSizeMap.length; i++) {
         if (t > this.slotSizeMap[i][0][0]) {
           e = this.slotSizeMap[i][1].length > 0 ? this.slotSizeMap[i][1] : [[0, 0]];
           break;
@@ -566,20 +572,34 @@ function getContentTitleForPrebid(t = " - eFestivals") {
   AdUnit.prototype.gptAssign = function () {
     var t = this;
     assignGptSlot(t, function () {
+      googletag.display(t.name);
       fetchHeaderBids([t.gptSlot], typeof t.prebidAdUnit == "function" ? [t.prebidAdUnit()] : [], afm_bidTimeout(), false, ["active", "adUnitLive-true", stdAds], "lazy");
     });
   };
-  AdUnit.prototype.lazyLoad = function () {
-    var t = false;
-    var e = this;
-    window.addEventListener("scroll", function (i) {
-      if (e.foldOffset() < lazyLoadOffset && !t) {
-        this.removeEventListener("scroll", arguments.callee, false);
-        t = true;
-        e.gptAssign();
+  const e = new WeakMap();
+  const i = new IntersectionObserver(function (t) {
+    t.forEach(function (t) {
+      const s = e.get(t.target);
+      if (t.isIntersecting && s) {
+        i.unobserve(t.target);
+        e.delete(t.target);
+        s.gptAssign();
       }
     });
+  }, {
+    root: null,
+    rootMargin: "0px 0px " + lazyLoadOffset + "px 0px",
+    threshold: 0
+  });
+  AdUnit.prototype.lazyLoad = function () {
+    var t;
+    if (t = this.divRef && this.divRef.nodeType === 1 ? this.divRef : document.getElementById(this.name)) {
+      e.set(t, this);
+      i.observe(t);
+    }
   };
+  AdUnit.prototype.inView = false;
+  AdUnit.prototype.inViewPerc = 0;
   AdUnit.prototype.addClass = function (t) {
     if (t) {
       if (Array.isArray(t)) {
@@ -792,7 +812,7 @@ function getContentTitleForPrebid(t = " - eFestivals") {
     this.lastWin = this.winBidder;
   };
   adUnits.AFM_stickyFooter_ad.sink = function () {
-    this.shellDiv.style.bottom = "-" + (this.size[1] + this.bufferPx) + "px";
+    this.shellDiv.style.bottom = "-" + (100 + this.bufferPx) + "px";
   };
   adUnits.AFM_stickyFooter_ad.rise = function () {
     this.shellDiv.style.bottom = "0px";
@@ -856,9 +876,7 @@ function getContentTitleForPrebid(t = " - eFestivals") {
   function AMcompileAdUnits(t) {
     var e = [];
     adUnits.AFMforEach(function (i) {
-      if (i.status === "live" && i.prebidAdUnit !== undefined && t !== "auto") {
-        e.push(i.prebidAdUnit());
-      } else if (i.status === "live" && i.prebidAdUnit !== undefined && t === "auto" && (!!isInViewport(i.name) || (i.adType != null && i.adType) === "oop")) {
+      if (i.status === "live" && i.prebidAdUnit !== undefined && t !== "auto" || i.status === "live" && i.prebidAdUnit !== undefined && t === "auto" && isRefreshViewable(i, "PREBID-COMPILE")) {
         e.push(i.prebidAdUnit());
       }
     });
@@ -1295,269 +1313,8 @@ function getContentTitleForPrebid(t = " - eFestivals") {
     }
   });
   var pbjs = pbjs || {};
-  function isInViewport(t) {
-    var e = top.document.getElementById(t).getBoundingClientRect();
-    return e.top + e.height * 0.33 >= 0 && e.left + e.width * 0.33 >= 0 && e.bottom - e.height * 0.33 <= (window.innerHeight || document.documentElement.clientHeight) && e.right - e.width * 0.33 <= (window.innerWidth || document.documentElement.clientWidth);
-  }
-  function fetchHeaderBids(t, e, i, s, n, a) {
-    var r = bidders.amazon.getStatus();
-    var o = ["prebid"];
-    if (r === "active") {
-      o.push("amazon");
-    }
-    if (s) {
-      var d = {};
-      t.forEach(function (t) {
-        d[t.getSlotElementId()] = true;
-      });
-    }
-    var l = {
-      adserverRequestSent: false
-    };
-    function c(e) {
-      if (l.adserverRequestSent !== true) {
-        if (e === "amazon") {
-          l.amazon = true;
-        } else if (e === "prebid") {
-          l.prebid = true;
-        }
-        if (o.map(function (t) {
-          return l[t];
-        }).filter(Boolean).length === o.length && l.adserverRequestSent !== true) {
-          l.adserverRequestSent = true;
-          pbjs.adserverRequestSent = true;
-          l.sendAdserverRequest = true;
-          googletag.cmd.push(function () {
-            function e(t) {
-              apstag.setDisplayBids();
-              pbjs.setTargetingForGPTAsync();
-              if (!a) {
-                adRefreshManager.reset();
-                adRefreshManager.numberOfAdUnitsToRender = t.length;
-              }
-              t.forEach(function (t) {});
-              googletag.pubads().refresh(t);
-            }
-            if (s) {
-              if (s !== "auto" || AMrefreshLoop !== null && !afm_limitedAdsActive) {
-                if (s === "windowResize") {
-                  t.forEach(function (t) {});
-                  if (d.AFM_stickyFooter_ad === false || adUnits.AFM_stickyFooter_ad.hasBeenDismissed()) {
-                    var i = t.findIndex(function (t) {
-                      return t.getSlotElementId() === "AFM_stickyFooter_ad";
-                    });
-                    if (i !== -1) {
-                      t.splice(i, 1);
-                    }
-                    t.forEach(function (t) {});
-                    dismissFooter(false);
-                  }
-                  googletag.setConfig({
-                    targeting: {
-                      impression_type: "windowResize"
-                    }
-                  });
-                  e(t);
-                }
-              } else {
-                var n = [];
-                t.forEach(function (t) {
-                  var e = t.getSlotElementId();
-                  d[e];
-                  if (adUnits[e].hasBeenDismissed()) ;else if (d[e] === true && (isInViewport(e) || (adUnits[e].adType != null && adUnits[e].adType) === "oop")) {
-                    var i = "refresh-" + adUnits[e].incrementRefreshCounter();
-                    adAutorefreshCounter++;
-                    t.setConfig({
-                      targeting: {
-                        impression_type: i
-                      }
-                    });
-                    n.push(t);
-                  }
-                });
-                if (n.length > 0) {
-                  e(n);
-                } else if (++fruitlessRefreshAttempt <= fruitlessRefreshLimit) {
-                  refreshAds("auto");
-                }
-              }
-            } else {
-              var r = [];
-              t.forEach(function (t) {
-                var e = t.getSlotElementId();
-                if (adUnits[e].updateAdInDomStatus() && adUnits[e].inSizeBracket()) {
-                  r.push(t);
-                }
-              });
-              if (a) {
-                try {
-                  r[0].setConfig({
-                    targeting: {
-                      impression_type: "first"
-                    }
-                  });
-                  e(r);
-                } catch (t) {}
-              } else {
-                googletag.display(r[0].getSlotElementId());
-                e(r);
-              }
-            }
-          });
-        }
-      }
-    }
-    function u(s) {
-      if (s && n.pop() === stdAds) {
-        n.push("limitedAds");
-      }
-      if (r && !s) {
-        googletag.cmd.push(function () {
-          apstag.fetchBids({
-            slots: t,
-            timeout: i
-          }, function (t) {
-            t.forEach(function (t) {
-              if (t.amzniid !== "") {
-                adUnits[t.slotID].amznSize = t.size.split("x").map(Number);
-              }
-            });
-            c("amazon");
-          });
-        });
-      } else if (r) {
-        c("amazon");
-      }
-      pbjs.que.push(function () {
-        pbjs.requestBids({
-          adUnits: e,
-          labels: n,
-          timeout: i,
-          bidsBackHandler: function (t) {
-            c("prebid");
-          }
-        });
-      });
-    }
-    o.forEach(function (t) {
-      l[t] = false;
-    });
-    __tcfapi("addEventListener", 2, function (t, e) {
-      __uspapi("setUspDftData", 1, function (t, e) {});
-      if (e && t.gdprApplies) {
-        if (t.eventStatus !== "tcloaded" && t.eventStatus !== "useractioncomplete" || !t.purpose.consents[1]) {
-          if (t.eventStatus !== "cmpuishown" && (t.eventStatus === "tcloaded" || t.eventStatus === "useractioncomplete") && !t.purpose.consents[1]) {
-            if (afm_limitedAds) {
-              googletag.cmd.push(function () {
-                googletag.setConfig({
-                  targeting: {
-                    limitedAds: "true"
-                  }
-                });
-              });
-              u(afm_limitedAdsActive = true);
-            }
-            __tcfapi("removeEventListener", 2, function (t) {}, t.listenerId);
-          }
-        } else {
-          u();
-          __tcfapi("removeEventListener", 2, function (t) {}, t.listenerId);
-        }
-      } else if (t.gdprApplies === false) {
-        u();
-        __tcfapi("removeEventListener", 2, function (t) {}, t.listenerId);
-      } else {
-        __tcfapi("removeEventListener", 2, function (t) {}, t.listenerId);
-      }
-    });
-  }
-  function refreshBids(t) {
-    if (t === "auto" || t === "windowResize") {
-      fetchHeaderBids(collateAdUnitsForRefresh(t), AMcompileAdUnits(t), afm_bidTimeout(), t, ["active", "adUnitLive-true", stdAds]);
-    } else {
-      adAutorefreshEnabled = 0;
-    }
-  }
-  function refreshAds(t) {
-    var e = collateAdUnitsForRefresh(t);
-    if (t === "auto" && e && adAutorefreshEnabled) {
-      AMrefreshLoop = setTimeout(function () {
-        if (AMtabVisible) {
-          refreshBids(t);
-        } else {
-          AMattemptedRefreshButTabNotInFocus = true;
-        }
-        AMrefreshLoop = null;
-      }, refreshPeriod);
-    } else if (t === "windowResize" && e) {
-      if (AMrefreshLoop != null) {
-        clearTimeout(AMrefreshLoop);
-        AMrefreshLoop = true;
-      }
-      refreshBids(t);
-    }
-  }
-  function collateAdUnitsForRefresh(t) {
-    bidders.AFMforEach(function (e) {
-      e.determineStatusForRefresh(t);
-    });
-    AMcompileAdUnits();
-    adUnitsToRefreshGAM = [];
-    if (t === "windowResize") {
-      adUnits.AFMforEach(function (e) {
-        e.determineStatusForRefresh(t);
-        if (e.willRefreshWithWindowResize() && e.isActive() && e.gptSlot != 0) {
-          adUnitsToRefreshGAM.push(e.gptSlot);
-        }
-      });
-    } else if (t === "auto") {
-      adUnits.AFMforEach(function (e) {
-        e.updateAdInDomStatus();
-        e.determineStatusForRefresh(t);
-        if (e.willAutorefresh() && e.isActive() && e.gptSlot != 0) {
-          adUnitsToRefreshGAM.push(e.gptSlot);
-        }
-      });
-    }
-    return adUnitsToRefreshGAM.length !== 0 && (adUnitsToRefreshGAM.forEach(function (t) {}), adUnitsToRefreshGAM);
-  }
-  function AdRefreshManager() {
-    this.refreshTriggered = 0;
-    this.adUnitsRendered = 0;
-    this.numberOfAdUnitsToRender = 0;
-    var t = true;
-    this.tallyRenders = function () {
-      this.adUnitsRendered++;
-      if (this.numberOfAdUnitsToRender === this.adUnitsRendered) {
-        if (t) {
-          t = false;
-          AFM_page.setResizeBreaks();
-          googletag.setConfig({
-            targeting: {
-              impression_type: null
-            }
-          });
-          pbjs.setConfig({
-            bidderTimeout: afm_bidTimeout()
-          });
-        }
-        this.triggerRefresh();
-      } else {
-        this.numberOfAdUnitsToRender;
-        this.adUnitsRendered;
-      }
-    };
-    this.triggerRefresh = function () {
-      if (this.refreshTriggered === 0 && adAutorefreshEnabled) {
-        this.refreshTriggered = 1;
-        refreshAds("auto");
-      }
-    };
-    this.reset = function () {
-      this.refreshTriggered = 0;
-      this.adUnitsRendered = 0;
-      this.numberOfAdUnitsToRender = 0;
-    };
+  function isRefreshViewable(t, e) {
+    return t?.adType === "oop" || t?.inView === true;
   }
   pbjs.que = pbjs.que || [];
   pbjs.que.push(function () {
@@ -1620,10 +1377,6 @@ function getContentTitleForPrebid(t = " - eFestivals") {
           timeout: 5000,
           actionTimeout: 5000,
           defaultGdprScope: true
-        },
-        usp: {
-          cmpApi: "iab",
-          timeout: 10000
         },
         gpp: {
           cmpApi: "iab",
@@ -1700,6 +1453,7 @@ function getContentTitleForPrebid(t = " - eFestivals") {
       },
       useBidCache: true,
       minBidCacheTTL: 0,
+      eventHistoryTTL: 30,
       ortb2: {
         source: {
           ext: {
@@ -1845,6 +1599,443 @@ function getContentTitleForPrebid(t = " - eFestivals") {
       }
     };
   });
+  var AFM_consent = function () {
+    var t = "pending";
+    var e = null;
+    var i = [];
+    var s = false;
+    var n = false;
+    var a = false;
+    var r = null;
+    function o(t) {
+      try {
+        t(e);
+      } catch (t) {
+        console.error(t);
+      }
+    }
+    function d() {
+      if (afm_limitedAds) {
+        return "limited";
+      } else {
+        return "blocked";
+      }
+    }
+    function l(s) {
+      if (e && e !== s && e !== "blocked") {
+        googletag.cmd.push(function () {
+          gptAdSlots.forEach(function (t) {
+            t.getTargetingKeys().forEach(function (e) {
+              if (/^(hb_|amzn)/i.test(e)) {
+                t.clearTargeting(e);
+              }
+            });
+          });
+        });
+      }
+      if (s === null || s === "unavailable") {
+        e = null;
+        if ((t = s === null ? "pending" : "unavailable") == "unavailable") {
+          i = [];
+        }
+        return;
+      }
+      var n;
+      if (s !== e) {
+        e = s;
+        if (afm_limitedAdsActive !== (s === "limited")) {
+          afm_limitedAdsActive = s === "limited";
+          googletag.cmd.push(function () {
+            if (s === "limited") {
+              googletag.pubads().setTargeting("limitedAds", "true");
+            } else {
+              googletag.pubads().clearTargeting("limitedAds");
+            }
+          });
+        }
+        if (t !== "ready") {
+          t = "ready";
+          n = i;
+          i = [];
+          n.forEach(o);
+        }
+      }
+    }
+    function u(t, e) {
+      var i = t && t.pingData;
+      if (e && i && i.cmpStatus !== "error") {
+        if (i.cmpStatus !== "loaded" || i.signalStatus !== "ready") {
+          return;
+        }
+        r = function (t) {
+          var e = t.applicableSections;
+          return navigator.globalPrivacyControl !== true && !!Array.isArray(e) && !!e.length && (e.length === 1 && e[0] === -1 || e.every(function (e) {
+            var i = e === 7 ? "usnat" : e === 8 ? "usca" : null;
+            if (!i) {
+              if (!Number.isInteger(e) || e < 9 || !Array.isArray(t.supportedAPIs)) {
+                return false;
+              }
+              var s = t.supportedAPIs.find(function (t) {
+                return typeof t == "string" && t.startsWith(e + ":");
+              });
+              i = s && s.split(":")[1];
+              if (!/^us[a-z]{2}$/.test(i)) {
+                return false;
+              }
+            }
+            var n = t.parsedSections && t.parsedSections[i];
+            if (Array.isArray(n)) {
+              n = Object.assign({}, ...n);
+            }
+            return !!n && n.Version === 1 && n.Gpc !== true && n.SaleOptOutNotice === 1 && n.SaleOptOut === 2 && (e !== 7 && e !== 8 && !("SharingOptOut" in n) || n.SharingOptOutNotice === 1 && n.SharingOptOut === 2) && (e === 8 && !("TargetedAdvertisingOptOut" in n) || n.TargetedAdvertisingOptOutNotice === 1 && n.TargetedAdvertisingOptOut === 2);
+          }));
+        }(i) ? "full" : d();
+      } else {
+        r = "unavailable";
+      }
+      if (n) {
+        l(r);
+      }
+    }
+    function c(t, e) {
+      if (!e || !t || t.cmpStatus === "error") {
+        n = false;
+        return l("unavailable");
+      }
+      if (t.cmpStatus === "loaded") {
+        if (t.gdprApplies === false) {
+          n = true;
+          l(r);
+          if (!a) {
+            a = true;
+            p("__gpp", u);
+          }
+          return;
+        }
+        if (t.gdprApplies === true) {
+          if (n) {
+            l(null);
+          }
+          n = false;
+          if (t.eventStatus === "tcloaded" || t.eventStatus === "useractioncomplete") {
+            l((t.purpose && t.purpose.consents && t.purpose.consents[1]) === true ? "full" : d());
+          }
+        }
+      }
+    }
+    function p(t, e) {
+      var i = 0;
+      (function s() {
+        if (typeof window[t] != "function") {
+          if (++i >= 600) {
+            return e(null, false);
+          }
+          setTimeout(s, 100);
+        } else {
+          try {
+            if (t === "__tcfapi") {
+              window.__tcfapi("addEventListener", 2, e);
+            } else {
+              window.__gpp("addEventListener", e);
+            }
+          } catch (t) {
+            e(null, false);
+          }
+        }
+      })();
+    }
+    return {
+      start: function () {
+        if (!s) {
+          s = true;
+          p("__tcfapi", c);
+        }
+      },
+      whenReady: function (e) {
+        if (t === "ready") {
+          return o(e);
+        }
+        if (t !== "unavailable") {
+          i.push(e);
+        }
+      },
+      getDecision: function () {
+        return e;
+      },
+      getState: function () {
+        return t;
+      }
+    };
+  }();
+  function fetchHeaderBids(t, e, i, s, n, a) {
+    var r = bidders.amazon.getStatus();
+    var o = ["prebid"];
+    if (r === "active") {
+      o.push("amazon");
+    }
+    if (s) {
+      var d = {};
+      t.forEach(function (t) {
+        d[t.getSlotElementId()] = true;
+      });
+    }
+    var l = {
+      adserverRequestSent: false
+    };
+    function u(e) {
+      if (l.adserverRequestSent !== true) {
+        if (e === "amazon") {
+          l.amazon = true;
+        } else if (e === "prebid") {
+          l.prebid = true;
+        }
+        if (o.map(function (t) {
+          return l[t];
+        }).filter(Boolean).length === o.length && l.adserverRequestSent !== true) {
+          l.adserverRequestSent = true;
+          pbjs.adserverRequestSent = true;
+          l.sendAdserverRequest = true;
+          googletag.cmd.push(function () {
+            function e(t) {
+              var e = AFM_consent.getDecision();
+              if (e === "full" || e === "limited") {
+                if (n.includes(e === "full" ? stdAds : "limitedAds")) {
+                  if (e === "full" && r === "active") {
+                    apstag.setDisplayBids();
+                  }
+                  pbjs.setTargetingForGPTAsync();
+                }
+                if (!a) {
+                  adRefreshManager.reset();
+                  adRefreshManager.numberOfAdUnitsToRender = t.length;
+                }
+                t.forEach(function (t) {});
+                googletag.pubads().refresh(t);
+              }
+            }
+            if (s) {
+              if (s !== "auto" || AMrefreshLoop !== null && !afm_limitedAdsActive) {
+                if (s === "windowResize") {
+                  t.forEach(function (t) {});
+                  if (d.AFM_stickyFooter_ad === false || adUnits.AFM_stickyFooter_ad.hasBeenDismissed()) {
+                    var i = t.findIndex(function (t) {
+                      return t.getSlotElementId() === "AFM_stickyFooter_ad";
+                    });
+                    if (i !== -1) {
+                      t.splice(i, 1);
+                    }
+                    t.forEach(function (t) {});
+                    dismissFooter(false);
+                  }
+                  googletag.setConfig({
+                    targeting: {
+                      impression_type: "windowResize"
+                    }
+                  });
+                  e(t);
+                }
+              } else {
+                var o = [];
+                t.forEach(function (t) {
+                  var e = t.getSlotElementId();
+                  d[e];
+                  if (adUnits[e].hasBeenDismissed()) ;else if (d[e] === true && isRefreshViewable(adUnits[e], "PRE-GAM-REFRESH")) {
+                    var i = "refresh-" + adUnits[e].incrementRefreshCounter();
+                    adAutorefreshCounter++;
+                    t.setConfig({
+                      targeting: {
+                        impression_type: i
+                      }
+                    });
+                    o.push(t);
+                  }
+                });
+                if (o.length > 0) {
+                  e(o);
+                } else if (++fruitlessRefreshAttempt <= fruitlessRefreshLimit) {
+                  refreshAds("auto");
+                }
+              }
+            } else {
+              var l = [];
+              t.forEach(function (t) {
+                var e = t.getSlotElementId();
+                if (adUnits[e].updateAdInDomStatus() && adUnits[e].inSizeBracket()) {
+                  l.push(t);
+                }
+              });
+              if (a) {
+                try {
+                  l[0].setConfig({
+                    targeting: {
+                      impression_type: "first"
+                    }
+                  });
+                  e(l);
+                } catch (t) {}
+              } else {
+                googletag.display(l[0].getSlotElementId());
+                e(l);
+              }
+            }
+          });
+        }
+      }
+    }
+    function c(s) {
+      if (s && n.pop() === stdAds) {
+        n.push("limitedAds");
+      }
+      if (r && !s) {
+        googletag.cmd.push(function () {
+          apstag.fetchBids({
+            slots: t,
+            timeout: i
+          }, function (t) {
+            t.forEach(function (t) {
+              if (t.amzniid !== "") {
+                adUnits[t.slotID].amznSize = t.size.split("x").map(Number);
+              }
+            });
+            u("amazon");
+          });
+        });
+      } else if (r) {
+        u("amazon");
+      }
+      pbjs.que.push(function () {
+        pbjs.requestBids({
+          adUnits: e,
+          labels: n,
+          timeout: i,
+          bidsBackHandler: function (t) {
+            u("prebid");
+          }
+        });
+      });
+    }
+    o.forEach(function (t) {
+      l[t] = false;
+    });
+    AFM_consent.whenReady(function (t) {
+      if (t === "full") {
+        c(false);
+      } else if (t === "limited") {
+        c(true);
+      }
+    });
+  }
+  function refreshBids(t) {
+    if (t === "auto" || t === "windowResize") {
+      var e = collateAdUnitsForRefresh(t);
+      if (e && e.length !== 0) {
+        fetchHeaderBids(e, AMcompileAdUnits(t), afm_bidTimeout(), t, ["active", "adUnitLive-true", stdAds]);
+      }
+    } else {
+      adAutorefreshEnabled = 0;
+    }
+  }
+  function hasAutoRefreshCandidates() {
+    var t = false;
+    adUnits.AFMforEach(function (e) {
+      var i = e.willAutorefresh() && e.isActive() && !!e.gptSlot;
+      if (!t && i) {
+        t = true;
+      }
+    });
+    return t;
+  }
+  function refreshAds(t) {
+    if (t !== "auto") {
+      if (t === "windowResize") {
+        if (!collateAdUnitsForRefresh("windowResize")) {
+          return;
+        }
+        if (AMrefreshLoop != null) {
+          clearTimeout(AMrefreshLoop);
+          AMrefreshLoop = true;
+        }
+        refreshBids("windowResize");
+      }
+    } else {
+      if (!adAutorefreshEnabled) {
+        return;
+      }
+      if (!hasAutoRefreshCandidates()) {
+        return;
+      }
+      AMrefreshLoop = setTimeout(function () {
+        if (AMtabVisible) {
+          refreshBids("auto");
+        } else {
+          AMattemptedRefreshButTabNotInFocus = true;
+        }
+        AMrefreshLoop = null;
+      }, refreshPeriod);
+    }
+  }
+  function collateAdUnitsForRefresh(t) {
+    bidders.AFMforEach(function (e) {
+      e.determineStatusForRefresh(t);
+    });
+    adUnitsToRefreshGAM = [];
+    if (t === "windowResize") {
+      adUnits.AFMforEach(function (e) {
+        e.determineStatusForRefresh(t);
+        if (e.willRefreshWithWindowResize() && e.isActive() && e.gptSlot != 0) {
+          adUnitsToRefreshGAM.push(e.gptSlot);
+        }
+      });
+    } else if (t === "auto") {
+      adUnits.AFMforEach(function (e) {
+        e.updateAdInDomStatus();
+        e.determineStatusForRefresh(t);
+        if (e.willAutorefresh() && e.isActive() && e.gptSlot != 0) {
+          adUnitsToRefreshGAM.push(e.gptSlot);
+        }
+      });
+    }
+    return adUnitsToRefreshGAM.length !== 0 && (adUnitsToRefreshGAM.forEach(function (t) {}), adUnitsToRefreshGAM);
+  }
+  function AdRefreshManager() {
+    this.refreshTriggered = 0;
+    this.adUnitsRendered = 0;
+    this.numberOfAdUnitsToRender = 0;
+    var t = true;
+    this.tallyRenders = function () {
+      this.adUnitsRendered++;
+      if (this.numberOfAdUnitsToRender === this.adUnitsRendered) {
+        if (t) {
+          t = false;
+          AFM_page.setResizeBreaks();
+          googletag.setConfig({
+            targeting: {
+              impression_type: null
+            }
+          });
+          pbjs.setConfig({
+            bidderTimeout: afm_bidTimeout()
+          });
+        }
+        this.triggerRefresh();
+      } else {
+        this.numberOfAdUnitsToRender;
+        this.adUnitsRendered;
+      }
+    };
+    this.triggerRefresh = function () {
+      if (this.refreshTriggered === 0 && adAutorefreshEnabled) {
+        this.refreshTriggered = 1;
+        refreshAds("auto");
+      }
+    };
+    this.reset = function () {
+      this.refreshTriggered = 0;
+      this.adUnitsRendered = 0;
+      this.numberOfAdUnitsToRender = 0;
+    };
+  }
+  AFM_consent.start();
   if (vis()) {
     fetchHeaderBids(gptAdSlots, AMcompileAdUnits(), afm_bidTimeout(), false, ["active", "adUnitLive-true", stdAds]);
   } else {
@@ -1879,7 +2070,7 @@ function getContentTitleForPrebid(t = " - eFestivals") {
           adUnits.AFM_stickyFooter_ad.autorefresh = bidders[adUnits.AFM_stickyFooter_ad.winBidder].autorefresh;
         } else if (adUnits.AFM_stickyFooter_ad.winBidder === "missena") {
           adUnits.AFM_stickyFooter_ad.show(AFM_page.isMobileStat ? [320, 100] : [728, 90]);
-          adUnits.AFM_stickyFooter_ad.divRef.style.maxWidth = AFM_page.isMobile() ? "320px" : "728px";
+          adUnits.AFM_stickyFooter_ad.divRef.style.maxWidth = AFM_page.isMobileStat ? "320px" : "728px";
         } else {
           adUnits.AFM_stickyFooter_ad.show(adUnits.AFM_stickyFooter_ad.size);
           adUnits.AFM_stickyFooter_ad.divRef.style.maxWidth = "initial";
