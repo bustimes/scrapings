@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<travelinedata reportName="NOC_Complete" generationDate="2026-12-23T00:42:53+00:00">
+<travelinedata reportName="NOC_Complete" generationDate="2026-12-24T00:42:23+00:00">
   <DataOwner>
     <DataOwnerRecord>
       <DOId>1</DOId>
@@ -71275,6 +71275,66 @@
       <DataOwner/>
       <Website/>
     </ManagementDivisionsRecord>
+    <ManagementDivisionsRecord>
+      <ManDivId>132711</ManDivId>
+      <ManDivNm>Andrea Watt</ManDivNm>
+      <GpId>2384</GpId>
+      <TTRteEnq/>
+      <FareEnq/>
+      <LostPropEnq/>
+      <DisruptEnq/>
+      <ComplEnq/>
+      <Twitter/>
+      <Facebook/>
+      <LinkedIn/>
+      <YouTube/>
+      <ChangeDate/>
+      <ChangeAgent/>
+      <ChangeComment/>
+      <CeasedDate/>
+      <DataOwner/>
+      <Website/>
+    </ManagementDivisionsRecord>
+    <ManagementDivisionsRecord>
+      <ManDivId>132712</ManDivId>
+      <ManDivNm>Christina Patricia Elizabeth Simmons</ManDivNm>
+      <GpId>2384</GpId>
+      <TTRteEnq/>
+      <FareEnq/>
+      <LostPropEnq/>
+      <DisruptEnq/>
+      <ComplEnq/>
+      <Twitter/>
+      <Facebook/>
+      <LinkedIn/>
+      <YouTube/>
+      <ChangeDate/>
+      <ChangeAgent/>
+      <ChangeComment/>
+      <CeasedDate/>
+      <DataOwner/>
+      <Website/>
+    </ManagementDivisionsRecord>
+    <ManagementDivisionsRecord>
+      <ManDivId>132713</ManDivId>
+      <ManDivNm>John James Scollay &amp; Kevin Scollay</ManDivNm>
+      <GpId>2384</GpId>
+      <TTRteEnq/>
+      <FareEnq/>
+      <LostPropEnq/>
+      <DisruptEnq/>
+      <ComplEnq/>
+      <Twitter/>
+      <Facebook/>
+      <LinkedIn/>
+      <YouTube/>
+      <ChangeDate/>
+      <ChangeAgent/>
+      <ChangeComment/>
+      <CeasedDate/>
+      <DataOwner/>
+      <Website/>
+    </ManagementDivisionsRecord>
   </ManagementDivisions>
   <NOCTable>
     <NOCTableRecord>
@@ -72908,6 +72968,19 @@
       <VOSA_PSVLicenseName>Adrian Karl Griffiths</VOSA_PSVLicenseName>
       <OpId>135497</OpId>
       <PubNmId>93178</PubNmId>
+      <NOCCdQual/>
+      <ChangeDate/>
+      <ChangeAgent/>
+      <ChangeComment/>
+      <DateCeased/>
+      <DataOwner/>
+    </NOCTableRecord>
+    <NOCTableRecord>
+      <NOCCODE>ADSL</NOCCODE>
+      <OperatorPublicName>A.D.S</OperatorPublicName>
+      <VOSA_PSVLicenseName/>
+      <OpId>138594</OpId>
+      <PubNmId>96422</PubNmId>
       <NOCCdQual/>
       <ChangeDate/>
       <ChangeAgent/>
@@ -81267,6 +81340,19 @@
       <VOSA_PSVLicenseName>City Sightseeing Glasgow Ltd</VOSA_PSVLicenseName>
       <OpId>135930</OpId>
       <PubNmId>93642</PubNmId>
+      <NOCCdQual/>
+      <ChangeDate/>
+      <ChangeAgent/>
+      <ChangeComment/>
+      <DateCeased/>
+      <DataOwner/>
+    </NOCTableRecord>
+    <NOCTableRecord>
+      <NOCCODE>CSIM</NOCCODE>
+      <OperatorPublicName>Christina Simmons</OperatorPublicName>
+      <VOSA_PSVLicenseName/>
+      <OpId>138595</OpId>
+      <PubNmId>96423</PubNmId>
       <NOCCdQual/>
       <ChangeDate/>
       <ChangeAgent/>
@@ -91524,6 +91610,19 @@
       <VOSA_PSVLicenseName>Douglas John Wardle</VOSA_PSVLicenseName>
       <OpId>136199</OpId>
       <PubNmId>94449</PubNmId>
+      <NOCCdQual/>
+      <ChangeDate/>
+      <ChangeAgent/>
+      <ChangeComment/>
+      <DateCeased/>
+      <DataOwner/>
+    </NOCTableRecord>
+    <NOCTableRecord>
+      <NOCCODE>JKSC</NOCCODE>
+      <OperatorPublicName>J &amp; K Scollay</OperatorPublicName>
+      <VOSA_PSVLicenseName/>
+      <OpId>138596</OpId>
+      <PubNmId>96424</PubNmId>
       <NOCCdQual/>
       <ChangeDate/>
       <ChangeAgent/>
@@ -245249,6 +245348,117 @@
       <DateCeased/>
       <CessationComment/>
     </NOCLinesRecord>
+    <NOCLinesRecord>
+      <NOCLineNo>12953</NOCLineNo>
+      <NOCCODE>ADSL</NOCCODE>
+      <PubNm>A.D.S</PubNm>
+      <RefNm>A.D.S</RefNm>
+      <Licence>PM2052002</Licence>
+      <Mode>Bus</Mode>
+      <TLRegOwn>SC</TLRegOwn>
+      <EBSRAgent/>
+      <LO/>
+      <SW/>
+      <WM/>
+      <WA/>
+      <YO/>
+      <NW/>
+      <NE/>
+      <SC>ADSL</SC>
+      <SE/>
+      <EA/>
+      <EM/>
+      <NI/>
+      <NX/>
+      <Megabus/>
+      <NewBharat/>
+      <Terravision/>
+      <NCSD/>
+      <Easybus/>
+      <Yorks_RT/>
+      <TravelEnq/>
+      <Comment/>
+      <AuditDate>2026-12-22 00:00:00</AuditDate>
+      <AuditEditor>Amy Brown</AuditEditor>
+      <AuditComment/>
+      <Duplicate/>
+      <DateCeased/>
+      <CessationComment/>
+    </NOCLinesRecord>
+    <NOCLinesRecord>
+      <NOCLineNo>12954</NOCLineNo>
+      <NOCCODE>CSIM</NOCCODE>
+      <PubNm>Christina Simmons</PubNm>
+      <RefNm>Christina Simmons</RefNm>
+      <Licence>PM2084474</Licence>
+      <Mode>Bus</Mode>
+      <TLRegOwn>SC</TLRegOwn>
+      <EBSRAgent/>
+      <LO/>
+      <SW/>
+      <WM/>
+      <WA/>
+      <YO/>
+      <NW/>
+      <NE/>
+      <SC>CSIM</SC>
+      <SE/>
+      <EA/>
+      <EM/>
+      <NI/>
+      <NX/>
+      <Megabus/>
+      <NewBharat/>
+      <Terravision/>
+      <NCSD/>
+      <Easybus/>
+      <Yorks_RT/>
+      <TravelEnq/>
+      <Comment/>
+      <AuditDate>2026-12-22 00:00:00</AuditDate>
+      <AuditEditor>Amy Brown</AuditEditor>
+      <AuditComment/>
+      <Duplicate/>
+      <DateCeased/>
+      <CessationComment/>
+    </NOCLinesRecord>
+    <NOCLinesRecord>
+      <NOCLineNo>12955</NOCLineNo>
+      <NOCCODE>JKSC</NOCCODE>
+      <PubNm>J &amp; K Scollay</PubNm>
+      <RefNm>J &amp; K Scollay</RefNm>
+      <Licence>PM2077952</Licence>
+      <Mode>Bus</Mode>
+      <TLRegOwn>SC</TLRegOwn>
+      <EBSRAgent/>
+      <LO/>
+      <SW/>
+      <WM/>
+      <WA/>
+      <YO/>
+      <NW/>
+      <NE/>
+      <SC>JKSC</SC>
+      <SE/>
+      <EA/>
+      <EM/>
+      <NI/>
+      <NX/>
+      <Megabus/>
+      <NewBharat/>
+      <Terravision/>
+      <NCSD/>
+      <Easybus/>
+      <Yorks_RT/>
+      <TravelEnq/>
+      <Comment/>
+      <AuditDate>2026-12-22 00:00:00</AuditDate>
+      <AuditEditor>Amy Brown</AuditEditor>
+      <AuditComment/>
+      <Duplicate/>
+      <DateCeased/>
+      <CessationComment/>
+    </NOCLinesRecord>
   </NOCLines>
   <Operators>
     <OperatorsRecord>
@@ -307995,6 +308205,66 @@
       <OpId>138593</OpId>
       <OpNm>Blargoans Limited</OpNm>
       <ManDivId>132710</ManDivId>
+      <TTRteEnq/>
+      <FareEnq/>
+      <LostPropEnq/>
+      <DisruptEnq/>
+      <ComplEnq/>
+      <Twitter/>
+      <Facebook/>
+      <LinkedIn/>
+      <YouTube/>
+      <ChangeDate/>
+      <ChangeAgent/>
+      <ChangeComment/>
+      <CeasedDate/>
+      <DataOwner/>
+      <Website/>
+    </OperatorsRecord>
+    <OperatorsRecord>
+      <OpId>138594</OpId>
+      <OpNm>Andrea Watt</OpNm>
+      <ManDivId>132711</ManDivId>
+      <TTRteEnq/>
+      <FareEnq/>
+      <LostPropEnq/>
+      <DisruptEnq/>
+      <ComplEnq/>
+      <Twitter/>
+      <Facebook/>
+      <LinkedIn/>
+      <YouTube/>
+      <ChangeDate/>
+      <ChangeAgent/>
+      <ChangeComment/>
+      <CeasedDate/>
+      <DataOwner/>
+      <Website/>
+    </OperatorsRecord>
+    <OperatorsRecord>
+      <OpId>138595</OpId>
+      <OpNm>Christina Patricia Elizabeth Simmons</OpNm>
+      <ManDivId>132712</ManDivId>
+      <TTRteEnq/>
+      <FareEnq/>
+      <LostPropEnq/>
+      <DisruptEnq/>
+      <ComplEnq/>
+      <Twitter/>
+      <Facebook/>
+      <LinkedIn/>
+      <YouTube/>
+      <ChangeDate/>
+      <ChangeAgent/>
+      <ChangeComment/>
+      <CeasedDate/>
+      <DataOwner/>
+      <Website/>
+    </OperatorsRecord>
+    <OperatorsRecord>
+      <OpId>138596</OpId>
+      <OpNm>John James Scollay &amp; Kevin Scollay</OpNm>
+      <ManDivId>132713</ManDivId>
       <TTRteEnq/>
       <FareEnq/>
       <LostPropEnq/>
@@ -372896,6 +373166,66 @@ bandhtravelhudderfield@gmail.com</FareEnq>
       <CeasedDate/>
       <DataOwner/>
       <Website>#https://blargoans.com/#</Website>
+    </PublicNameRecord>
+    <PublicNameRecord>
+      <PubNmId>96422</PubNmId>
+      <OperatorPublicName>A.D.S</OperatorPublicName>
+      <PubNmQual/>
+      <TTRteEnq/>
+      <FareEnq>01595809796</FareEnq>
+      <LostPropEnq/>
+      <DisruptEnq/>
+      <ComplEnq/>
+      <Twitter/>
+      <Facebook/>
+      <LinkedIn/>
+      <YouTube/>
+      <ChangeDate/>
+      <ChangeAgent/>
+      <ChangeComment/>
+      <CeasedDate/>
+      <DataOwner/>
+      <Website>#https://www.zettrans.org.uk/#</Website>
+    </PublicNameRecord>
+    <PublicNameRecord>
+      <PubNmId>96423</PubNmId>
+      <OperatorPublicName>Christina Simmons</OperatorPublicName>
+      <PubNmQual/>
+      <TTRteEnq/>
+      <FareEnq>01595810760</FareEnq>
+      <LostPropEnq/>
+      <DisruptEnq/>
+      <ComplEnq/>
+      <Twitter/>
+      <Facebook/>
+      <LinkedIn/>
+      <YouTube/>
+      <ChangeDate/>
+      <ChangeAgent/>
+      <ChangeComment/>
+      <CeasedDate/>
+      <DataOwner/>
+      <Website>#https://www.zettrans.org.uk/#</Website>
+    </PublicNameRecord>
+    <PublicNameRecord>
+      <PubNmId>96424</PubNmId>
+      <OperatorPublicName>J &amp; K Scollay</OperatorPublicName>
+      <PubNmQual/>
+      <TTRteEnq/>
+      <FareEnq>01806544274</FareEnq>
+      <LostPropEnq/>
+      <DisruptEnq/>
+      <ComplEnq/>
+      <Twitter/>
+      <Facebook/>
+      <LinkedIn/>
+      <YouTube/>
+      <ChangeDate/>
+      <ChangeAgent/>
+      <ChangeComment/>
+      <CeasedDate/>
+      <DataOwner/>
+      <Website>#https://www.zettrans.org.uk/#</Website>
     </PublicNameRecord>
   </PublicName>
 </travelinedata>
